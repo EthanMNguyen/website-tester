@@ -1,0 +1,33 @@
+          <input type="text" className="input_text" placeholder="Enter text here..." id="message" name="message" value={message} onChange={event => setMessage(event.target.value)} onKeyDown={handleKeyDown}/>
+
+          <a>
+          <img src={loading} className="waiting" alt="loading"/>
+        </a>
+
+
+.waiting {
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+  position: absolute;
+  height: 10em;
+}
+
+@keyframes waiting-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(1) .waiting {
+    animation: waiting-spin infinite 15s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
